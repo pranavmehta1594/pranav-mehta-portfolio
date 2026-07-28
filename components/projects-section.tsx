@@ -12,8 +12,7 @@ const projects = [
     description:
       "Experience luxury transportation services in Nassau, Bahamas. First Choice Limo offers professional chauffeurs, premium fleet, and exceptional service for all your travel needs.",
     techStack: ["Next.js", "Tailwind CSS", "React"],
-    videoUrl:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+    videoUrl: "/videos/fcl-video.mp4",
     liveUrl: "https://www.fchoicelimo.com/",
   },
   {
@@ -23,8 +22,7 @@ const projects = [
     description:
       "Fast & reliable 24/7 roadside tyre rescue in Bahamas. Get emergency tire repair, battery jumpstart, towing & lockout services anytime, anywhere.",
     techStack: ["React", "Node.js", "Express"],
-    videoUrl:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+    videoUrl: "/videos/rtr-video.mp4",
     liveUrl: "https://roadsidetirerescue.com/",
   },
   {
@@ -34,8 +32,7 @@ const projects = [
     description:
       "India's circular debt settlement app. Track informal debts, detect debt loops, and close obligations without money transfer.",
     techStack: ["React Native", "Firebase", "Redux"],
-    videoUrl:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    videoUrl: "/videos/setlo-video.mp4",
     liveUrl: "https://www.setlo.in/",
   },
   {
@@ -45,8 +42,7 @@ const projects = [
     description:
       "Professional business consulting firm offering company registration, GST, accounting, taxation, and business growth solutions.",
     techStack: ["Next.js", "Framer Motion", "Tailwind CSS"],
-    videoUrl:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    videoUrl: "/videos/entry-edge-video.mp4",
     liveUrl: "https://www.entryedge.in/",
   },
   {
@@ -56,8 +52,7 @@ const projects = [
     description:
       "Trusted HDPE plastic packaging manufacturer in Changodar, Ahmedabad. Bottles, jars, jerry cans and tablet containers for pharma, cosmetics, food & chemicals.",
     techStack: ["React", "Tailwind CSS"],
-    videoUrl:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4",
+    videoUrl: "/videos/3s-technoplast.mp4",
     liveUrl: "https://teal-weave-solutions.vercel.app/",
   },
   {
@@ -67,8 +62,7 @@ const projects = [
     description:
       "Hand-tied bouquets, cakes, and thoughtful gifts delivered with care. Same-day delivery available across the city.",
     techStack: ["Next.js", "E-commerce", "Stripe"],
-    videoUrl:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4",
+    videoUrl: "/videos/flowerstore-video.mp4",
     liveUrl: "https://flowersstoreonline.in/",
   },
   {
@@ -78,8 +72,7 @@ const projects = [
     description:
       "Transform your clinic operations with GO Clinic - India's leading healthcare SaaS platform. WhatsApp appointments, AI-powered consultations, ABDM compliance, and smart billing.",
     techStack: ["React", "Node.js", "MongoDB", "Socket.io"],
-    videoUrl:
-      "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    videoUrl: "/videos/goclinic-video.mp4",
     liveUrl: "https://www.goclinic.online/",
   }
 ];
@@ -139,7 +132,7 @@ const TimelineProjectItem = ({
   setActiveProjectIndex: (index: number) => void;
 }) => {
   const ref = useRef(null);
-  const isInView = useInView(ref, { margin: "-50% 0px -50% 0px" });
+  const isInView = useInView(ref, { margin: "-45% 0px -45% 0px" });
 
   useEffect(() => {
     if (isInView) {
@@ -151,23 +144,22 @@ const TimelineProjectItem = ({
 
   return (
     <div
-      ref={ref}
       className="min-h-[90vh] flex flex-col justify-center py-12 lg:py-24 relative"
     >
       {/* Timeline Node */}
       <div className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center justify-center w-12 bg-[#050505] py-4 z-20">
         <div
-          className={`font-mono transition-all duration-500 ${
-            isActive
+          className={`font-mono transition-all duration-500 ${isActive
               ? "text-emerald-400 text-2xl font-bold scale-110 drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]"
               : "text-zinc-700 text-lg font-medium"
-          }`}
+            }`}
         >
           {(index + 1).toString().padStart(2, "0")}
         </div>
       </div>
 
       <motion.div
+        ref={ref}
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
@@ -176,11 +168,10 @@ const TimelineProjectItem = ({
       >
         <div className="flex items-center gap-3 mb-4">
           <span
-            className={`px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md ${
-              project.type === "client"
+            className={`px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md ${project.type === "client"
                 ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
                 : "bg-purple-500/10 text-purple-400 border border-purple-500/20"
-            }`}
+              }`}
           >
             {project.type === "client" ? "Client Project" : "Personal Project"}
           </span>
@@ -247,7 +238,7 @@ export default function ProjectsSection() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        
+
         {/* Header and Filter */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-8">
           <motion.div
@@ -280,11 +271,10 @@ export default function ProjectsSection() {
               <button
                 key={tab}
                 onClick={() => setFilter(tab)}
-                className={`relative px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-semibold rounded-full transition-colors ${
-                  filter === tab
+                className={`relative px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-semibold rounded-full transition-colors ${filter === tab
                     ? "text-white"
                     : "text-zinc-400 hover:text-zinc-200"
-                }`}
+                  }`}
               >
                 {filter === tab && (
                   <motion.div
@@ -301,7 +291,7 @@ export default function ProjectsSection() {
 
         {/* Scrollable Timeline Layout */}
         <div className="flex relative items-start">
-          
+
           {/* Left Side: Scrollable Text with Timeline */}
           <div className="w-full lg:w-1/2 flex flex-col relative z-10">
             {/* The Vertical Line */}
@@ -315,7 +305,7 @@ export default function ProjectsSection() {
                 />
               </div>
             )}
-            
+
             {filteredProjects.length === 0 ? (
               <div className="min-h-[50vh] flex items-center pl-16 text-zinc-500">
                 No projects found.

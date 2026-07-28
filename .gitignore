@@ -43,5 +43,6 @@ next-env.d.ts
 # personal assets
 /public/images/pranav-image.webp
 /public/resume/pranav-mehta-resume.pdf
+/public/videos
 
 .vercel
