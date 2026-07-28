@@ -1,11 +1,12 @@
 "use client";
 
-import KineticGrid from "@/components/ui/kinetic-grid";
+import { useState, useEffect } from "react";
+import { SplineScene } from "@/components/ui/splite";
+import { Spotlight } from "@/components/ui/spotlight";
 import {
   ArrowRight,
   Github,
   Linkedin,
-  Mail,
   Sparkles,
   Terminal,
   FileText,
@@ -16,156 +17,159 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
-export default function HeroSection() {
+const ROLES = [
+  "Frontend Developer",
+  "React.js Developer",
+  "Full-Stack Engineer",
+  "UI/UX Enthusiast",
+];
+
+function TypewriterText() {
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [currentText, setCurrentText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+
+  useEffect(() => {
+    const role = ROLES[roleIndex];
+    const typingSpeed = isDeleting ? 35 : 75;
+    const pauseDelay = isDeleting ? 0 : 1800;
+
+    let timer: NodeJS.Timeout;
+
+    if (!isDeleting && currentText === role) {
+      timer = setTimeout(() => setIsDeleting(true), pauseDelay);
+    } else if (isDeleting && currentText === "") {
+      setIsDeleting(false);
+      setRoleIndex((prev) => (prev + 1) % ROLES.length);
+    } else {
+      timer = setTimeout(() => {
+        const nextText = isDeleting
+          ? role.substring(0, currentText.length - 1)
+          : role.substring(0, currentText.length + 1);
+        setCurrentText(nextText);
+      }, typingSpeed);
+    }
+
+    return () => clearTimeout(timer);
+  }, [currentText, isDeleting, roleIndex]);
+
   return (
-    <KineticGrid globalColor="default" className="min-h-screen">
-      {/* Navigation Header */}
-      <header className="w-full border-b border-white/10 bg-slate-950/40 backdrop-blur-md sticky top-0 z-50">
-        <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
-          <a href="#" className="flex items-center gap-2.5 group">
-            <div className="p-2 rounded-lg bg-blue-500/10 border border-blue-500/20 group-hover:border-blue-400/40 transition-colors">
-              <Terminal className="w-5 h-5 text-blue-400" />
-            </div>
-            <span className="text-white font-semibold text-lg tracking-tight group-hover:text-blue-300 transition-colors">
-              Alex Rivera
-            </span>
-          </a>
+    <div className="flex flex-col items-start gap-2.5 my-4 w-full">
+      {/* Sub-greeting with Glass Pill */}
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/10 backdrop-blur-md shadow-inner">
+        <span className="text-xs sm:text-sm font-medium text-zinc-400">
+          Hello, I'm{" "}
+          <span className="bg-gradient-to-r from-cyan-300 via-sky-200 to-zinc-100 bg-clip-text text-transparent font-bold">
+            Pranav Mehta
+          </span>{" "}
+          👋
+        </span>
+      </div>
 
-          {/* Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
-            <a href="#about" className="hover:text-white transition-colors">
-              About
-            </a>
-            <a href="#projects" className="hover:text-white transition-colors">
-              Projects
-            </a>
-            <a href="#skills" className="hover:text-white transition-colors">
-              Skills
-            </a>
-            <a href="#experience" className="hover:text-white transition-colors">
-              Experience
-            </a>
-            <a href="#contact" className="hover:text-white transition-colors">
-              Contact
-            </a>
-          </nav>
-
-          {/* Action & Socials */}
-          <div className="flex items-center gap-3">
-            <a
-              href="https://github.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub Profile"
-              className="p-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-            >
-              <Github className="w-5 h-5" />
-            </a>
-            <a
-              href="https://linkedin.com"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn Profile"
-              className="p-2 text-slate-400 hover:text-white hover:bg-white/5 rounded-lg transition-colors"
-            >
-              <Linkedin className="w-5 h-5" />
-            </a>
-            <a
-              href="#contact"
-              className="hidden sm:inline-flex items-center justify-center px-4 py-2 text-xs font-medium text-white bg-blue-600 hover:bg-blue-500 rounded-lg shadow-lg shadow-blue-500/20 transition-all border border-blue-400/30"
-            >
-              Get In Touch
-            </a>
-          </div>
-        </div>
-      </header>
-
-      {/* Hero Content */}
-      <section className="relative max-w-7xl mx-auto px-6 pt-16 pb-24 md:pt-24 md:pb-32 flex flex-col items-center text-center">
-        {/* Availability Badge */}
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-blue-500/30 bg-blue-500/10 backdrop-blur-md text-xs font-medium text-blue-300 mb-8 shadow-sm">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-          </span>
-          <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-          <span>Available for New Projects & Senior Roles</span>
-        </div>
-
-        {/* Main Headline */}
-        <h1 className="max-w-4xl text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
-          Architecting High-Performance{" "}
-          <span className="bg-gradient-to-r from-blue-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
-            Digital Experiences
+      {/* Main Animated Headline */}
+      <div className="min-h-[72px] sm:min-h-[84px] lg:min-h-[104px] flex items-center">
+        <h1 className="font-display text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100 leading-[1.1] text-left">
+          I am a{" "}
+          <span className="inline-block relative bg-gradient-to-r from-cyan-200 via-sky-200 to-indigo-200 bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(56,189,248,0.25)]">
+            {currentText}
+            <span className="inline-block w-[3px] h-[0.85em] bg-cyan-400 ml-1.5 align-baseline animate-pulse rounded-full shadow-[0_0_10px_#22d3ee]" />
           </span>
         </h1>
+      </div>
+    </div>
+  );
+}
 
-        {/* Subtitle */}
-        <p className="max-w-2xl text-base sm:text-lg text-slate-400 leading-relaxed mb-10">
-          Full-Stack Engineer & Systems Architect specializing in interactive UI,
-          high-scale cloud architectures, and modern web applications.
-        </p>
+export default function HeroSection() {
+  return (
+    <div className="min-h-screen flex flex-col justify-between bg-[#050505] text-zinc-100">
 
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-16">
-          <a
-            href="#projects"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/25 border border-blue-400/30 hover:scale-[1.02] active:scale-[0.98] transition-all"
-          >
-            <span>Explore Projects</span>
-            <ArrowRight className="w-4 h-4" />
-          </a>
 
-          <a
-            href="#resume"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm text-slate-200 bg-white/5 hover:bg-white/10 backdrop-blur-md border border-white/15 hover:border-white/30 hover:scale-[1.02] active:scale-[0.98] transition-all"
-          >
-            <FileText className="w-4 h-4 text-slate-300" />
-            <span>Download Resume</span>
-          </a>
-        </div>
+      {/* Full Hero Presentation with Spotlight and Interactive Spline Scene */}
+      <section className="relative flex-1 flex items-center w-full min-h-[calc(100svh-4rem)] overflow-hidden">
+        <Spotlight
+          className="-top-40 left-0 md:left-60 md:-top-20"
+          size={350}
+        />
 
-        {/* Tech Stack Pills */}
-        <div className="flex flex-wrap justify-center items-center gap-2.5 max-w-3xl mb-16">
-          {[
-            { icon: Code2, label: "React / Next.js" },
-            { icon: Layers, label: "TypeScript" },
-            { icon: Cpu, label: "Node.js & Python" },
-            { icon: Globe, label: "Tailwind CSS" },
-            { icon: CheckCircle2, label: "GraphQL & REST" },
-          ].map((item, idx) => (
-            <div
-              key={idx}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg bg-slate-900/60 border border-white/10 backdrop-blur-sm text-xs font-medium text-slate-300 hover:border-white/20 transition-colors"
-            >
-              <item.icon className="w-3.5 h-3.5 text-blue-400" />
-              <span>{item.label}</span>
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch w-full max-w-7xl min-h-[calc(100svh-4rem)] mx-auto px-4 sm:px-6 pt-2 pb-8 sm:pt-4 sm:pb-12 lg:pt-8 lg:pb-16">
+          {/* Left Content Column */}
+          <div className="lg:col-span-7 py-4 sm:py-6 lg:py-0 lg:pr-12 relative z-10 flex flex-col justify-center items-start">
+            {/* Availability Status Badge */}
+            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/40 backdrop-blur-md text-xs font-semibold text-cyan-300 mb-4 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
+              </span>
+              <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+              <span className="font-mono tracking-wide">Available for Frontend & React Roles</span>
             </div>
-          ))}
-        </div>
 
-        {/* Metrics Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-4xl">
-          {[
-            { metric: "5+", label: "Years Experience" },
-            { metric: "35+", label: "Completed Projects" },
-            { metric: "99.9%", label: "System Reliability" },
-            { metric: "100k+", label: "Active Users Served" },
-          ].map((stat, i) => (
-            <div
-              key={i}
-              className="p-5 rounded-2xl bg-slate-900/40 border border-white/10 backdrop-blur-md text-center hover:border-blue-500/30 transition-all hover:bg-slate-900/60"
-            >
-              <div className="text-2xl sm:text-3xl font-bold text-white mb-1 tracking-tight">
-                {stat.metric}
-              </div>
-              <div className="text-xs text-slate-400 font-medium">
-                {stat.label}
-              </div>
+            {/* Dynamic Typewriter Greeting & Headline */}
+            <TypewriterText />
+
+            {/* Portfolio Description */}
+            <p className="text-sm sm:text-base text-zinc-400 leading-7 font-normal mb-7 max-w-lg">
+              Building interactive 3D web experiences, modern React.js applications, and high-performance user interfaces with cutting-edge web technologies.
+            </p>
+
+            {/* CTA Action Buttons */}
+            <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-4 w-full sm:w-auto mb-8">
+              <a
+                href="#projects"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const element = document.getElementById("projects");
+                  if (element) {
+                    const top = element.getBoundingClientRect().top + window.scrollY - 64;
+                    window.scrollTo({ top, behavior: "smooth" });
+                  }
+                }}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm text-zinc-100 bg-gradient-to-r from-cyan-500 via-blue-600 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 shadow-xl shadow-cyan-500/25 border border-cyan-400/30 hover:scale-[1.02] active:scale-[0.98] transition-all"
+              >
+                <span>Explore Projects</span>
+                <ArrowRight className="w-4 h-4" />
+              </a>
+
+              <a
+                href="/resume/pranav-mehta-resume.pdf"
+                download="Pranav_Mehta_Resume.pdf"
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm text-zinc-300 bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-white/30 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg"
+              >
+                <FileText className="w-4 h-4 text-cyan-400" />
+                <span>Download Resume</span>
+              </a>
             </div>
-          ))}
+
+            {/* Tech Stack Pills */}
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                { icon: Code2, label: "React 19" },
+                { icon: Layers, label: "Next.js 16" },
+                { icon: Cpu, label: "TypeScript" },
+                { icon: Globe, label: "Tailwind CSS" },
+                // { icon: CheckCircle2, label: "Spline 3D" },
+              ].map((item, idx) => (
+                <div
+                  key={idx}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/10 backdrop-blur-md text-xs font-mono font-medium text-zinc-400 hover:border-cyan-500/40 hover:text-zinc-200 transition-all"
+                >
+                  <item.icon className="w-3.5 h-3.5 text-cyan-400" />
+                  <span>{item.label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right Column: Interactive Spline 3D Scene */}
+          <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px] lg:min-h-full w-full flex items-center justify-center overflow-hidden">
+            <SplineScene
+              scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+              className="w-full h-full min-h-[280px] sm:min-h-[360px] lg:min-h-full"
+            />
+          </div>
         </div>
       </section>
-    </KineticGrid>
+    </div>
   );
 }
