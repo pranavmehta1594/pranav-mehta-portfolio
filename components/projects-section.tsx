@@ -197,11 +197,11 @@ const TimelineProjectItem = ({
           </ul>
         </div>
 
-        <div className="flex flex-wrap gap-2 mb-6 sm:mb-10">
+        <div className="flex flex-nowrap sm:flex-wrap gap-2 mb-6 sm:mb-10 overflow-x-auto pb-1 sm:pb-0 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="px-3 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm font-medium text-emerald-300/80 bg-emerald-500/10 border border-emerald-500/20 rounded-full"
+              className="whitespace-nowrap px-2.5 py-1 sm:px-4 sm:py-1.5 text-[11px] sm:text-sm font-medium text-emerald-300/80 bg-emerald-500/10 border border-emerald-500/20 rounded-full"
             >
               {tech}
             </span>

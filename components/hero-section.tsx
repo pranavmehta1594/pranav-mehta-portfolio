@@ -67,8 +67,8 @@ function TypewriterText() {
       </div>
 
       {/* Main Animated Headline */}
-      <div className="min-h-[72px] sm:min-h-[84px] lg:min-h-[104px] flex items-center">
-        <h1 className="font-display text-3xl sm:text-4xl md:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100 leading-[1.1] text-left">
+      <div className="min-h-[56px] sm:min-h-[84px] lg:min-h-[104px] flex items-center">
+        <h1 className="font-display text-2xl md:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100 leading-tight text-left">
           I am a{" "}
           <span className="inline-block relative bg-gradient-to-r from-cyan-200 via-sky-200 to-indigo-200 bg-clip-text text-transparent drop-shadow-[0_0_28px_rgba(56,189,248,0.25)]">
             {currentText}
@@ -86,7 +86,7 @@ export default function HeroSection() {
 
 
       {/* Full Hero Presentation with Spotlight and Interactive Spline Scene */}
-      <section className="relative flex-1 flex items-start lg:items-center w-full min-h-0 lg:min-h-[calc(100svh-4rem)] overflow-hidden pt-16 md:pt-0">
+      <section className="relative flex-1 flex items-start lg:items-center w-full min-h-0 lg:min-h-[calc(100svh-4rem)] overflow-hidden pt-6 md:pt-0">
         <Spotlight
           className="-top-40 left-0 md:left-60 md:-top-20"
           size={350}
@@ -96,13 +96,13 @@ export default function HeroSection() {
           {/* Left Content Column */}
           <div className="lg:col-span-7 relative z-10 flex flex-col justify-start lg:justify-center items-start lg:pr-12">
             {/* Availability Status Badge */}
-            <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/40 backdrop-blur-md text-xs font-semibold text-cyan-300 mb-4 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
+            <div className="hidden sm:inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/40 backdrop-blur-md text-xs font-semibold text-cyan-300 mb-4 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
               </span>
               <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
-              <span className="font-mono tracking-wide">Available for Frontend & React Roles</span>
+              <span className="font-mono tracking-wide">Available for Full Stack Roles</span>
             </div>
 
             {/* Dynamic Typewriter Greeting & Headline */}
@@ -110,7 +110,7 @@ export default function HeroSection() {
 
             {/* Portfolio Description */}
             <p className="text-sm sm:text-base text-zinc-400 leading-7 font-normal mb-7 max-w-lg">
-              Building interactive 3D web experiences, modern React.js applications, and high-performance user interfaces with cutting-edge web technologies.
+              An aspiring Full Stack Developer specializing in crafting robust, scalable web applications and high-performance user interfaces from end to end.
             </p>
 
             {/* CTA Action Buttons */}
