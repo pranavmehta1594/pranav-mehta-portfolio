@@ -152,7 +152,7 @@ export default function AboutSection() {
   ];
 
   return (
-    <section id="about" className="relative py-24 bg-[#050505] border-t border-white/10 text-white overflow-hidden">
+    <section id="about" className="relative py-10 md:py-16 bg-[#050505] border-t border-white/10 text-white overflow-hidden">
       {/* Background Glow Accents */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-cyan-500/5 blur-[140px] pointer-events-none rounded-full" />
       <div className="absolute bottom-10 right-10 w-[500px] h-[250px] bg-blue-500/5 blur-[120px] pointer-events-none rounded-full" />
@@ -245,11 +245,10 @@ export default function AboutSection() {
               <button
                 onClick={() => setActiveTab("flowchart")}
                 aria-label="Show skill categories"
-                className={`flex items-center gap-2 px-1 py-2.5 border-b-2 text-xs font-semibold transition-all ${
-                  activeTab === "flowchart"
-                    ? "border-cyan-400 text-cyan-300"
-                    : "border-transparent text-zinc-500 hover:text-zinc-200"
-                }`}
+                className={`flex items-center gap-2 px-1 py-2.5 border-b-2 text-xs font-semibold transition-all ${activeTab === "flowchart"
+                  ? "border-cyan-400 text-cyan-300"
+                  : "border-transparent text-zinc-500 hover:text-zinc-200"
+                  }`}
               >
                 <GitBranch className="w-3.5 h-3.5" />
                 <span>Flowchart Map</span>
@@ -257,11 +256,10 @@ export default function AboutSection() {
               <button
                 onClick={() => setActiveTab("slider")}
                 aria-label="Show animated skill slider"
-                className={`flex items-center gap-2 px-1 py-2.5 border-b-2 text-xs font-semibold transition-all ${
-                  activeTab === "slider"
-                    ? "border-cyan-400 text-cyan-300"
-                    : "border-transparent text-zinc-500 hover:text-zinc-200"
-                }`}
+                className={`flex items-center gap-2 px-1 py-2.5 border-b-2 text-xs font-semibold transition-all ${activeTab === "slider"
+                  ? "border-cyan-400 text-cyan-300"
+                  : "border-transparent text-zinc-500 hover:text-zinc-200"
+                  }`}
               >
                 <Sliders className="w-3.5 h-3.5" />
                 <span>Animated Slider</span>
@@ -272,176 +270,176 @@ export default function AboutSection() {
           {/* MODE 1: INTERACTIVE FLOWCHART NODE DIAGRAM */}
           <AnimatePresence mode="wait" initial={false}>
             {activeTab === "flowchart" && (
-            <motion.div
-              key="flowchart"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.35 }}
-              className="relative py-8 sm:py-10 overflow-hidden"
-            >
-              {/* Core capability index */}
-              <div className="flex flex-wrap items-center justify-between gap-4 mb-2 pb-4 border-b border-white/10 relative z-10">
-                <div className="flex items-center gap-3 group">
-                  <span className="font-mono text-xs text-cyan-400/70">01</span>
-                  <Terminal className="w-4 h-4 text-cyan-400 transition-transform duration-300 group-hover:rotate-12" />
-                  <span className="font-mono font-semibold text-xs text-zinc-200 uppercase tracking-[0.16em]">
-                    Core technical stack
+              <motion.div
+                key="flowchart"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.35 }}
+                className="relative py-8 sm:py-10 overflow-hidden"
+              >
+                {/* Core capability index */}
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-2 pb-4 border-b border-white/10 relative z-10">
+                  <div className="flex items-center gap-3 group">
+                    <span className="font-mono text-xs text-cyan-400/70">01</span>
+                    <Terminal className="w-4 h-4 text-cyan-400 transition-transform duration-300 group-hover:rotate-12" />
+                    <span className="font-mono font-semibold text-xs text-zinc-200 uppercase tracking-[0.16em]">
+                      Core technical stack
+                    </span>
+                  </div>
+                  <span className="font-mono text-[10px] text-zinc-600 uppercase tracking-[0.18em]">
+                    04 domains / 16 skills
                   </span>
                 </div>
-                <span className="font-mono text-[10px] text-zinc-600 uppercase tracking-[0.18em]">
-                  04 domains / 16 skills
-                </span>
-              </div>
 
-              {/* Flowchart Branches (4 Domain Nodes) */}
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 relative z-10">
-                {skillCategories.map((category, catIdx) => (
-                  <motion.article
-                    key={catIdx}
-                    initial={{ opacity: 0, y: 18 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.45, delay: catIdx * 0.08 }}
-                    className="relative flex flex-col py-5 lg:px-5 lg:border-r border-white/10 last:border-0 group"
-                  >
-                    {/* Top Connector Branch Badge */}
-                    <div className="flex items-center gap-3 mb-4 pb-3 border-b border-white/10">
-                      <category.icon className={`w-4 h-4 ${categoryIconColors[catIdx]}`} />
-                      <h4 className="text-xs font-bold text-zinc-200 uppercase tracking-wider font-mono">
-                        {category.title}
-                      </h4>
-                    </div>
+                {/* Flowchart Branches (4 Domain Nodes) */}
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 relative z-10">
+                  {skillCategories.map((category, catIdx) => (
+                    <motion.article
+                      key={catIdx}
+                      initial={{ opacity: 0, y: 18 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.45, delay: catIdx * 0.08 }}
+                      className="relative flex flex-col py-5 lg:px-5 lg:border-r border-white/10 last:border-0 group"
+                    >
+                      {/* Top Connector Branch Badge */}
+                      <div className="flex items-center gap-3 mb-4 pb-3 border-b border-white/10">
+                        <category.icon className={`w-4 h-4 ${categoryIconColors[catIdx]}`} />
+                        <h4 className="text-xs font-bold text-zinc-200 uppercase tracking-wider font-mono">
+                          {category.title}
+                        </h4>
+                      </div>
 
-                    {/* Node Children Skills */}
-                    <div className="space-y-0 flex-1">
-                      {category.skills.map((skill, sIdx) => (
-                        <motion.div
-                          key={sIdx}
-                          initial={{ opacity: 0, x: -12 }}
-                          whileInView={{ opacity: 1, x: 0 }}
-                          viewport={{ once: true, amount: 0.35 }}
-                          whileHover={{ x: 6 }}
-                          transition={{ duration: 0.35, delay: sIdx * 0.06 }}
-                          className="group/item py-3.5 border-b border-white/5 transition-colors hover:border-cyan-500/30"
-                        >
-                          <div className="flex items-center justify-between mb-1">
-                            <div className="flex items-center gap-2.5">
-                              <motion.span
-                                whileHover={{ rotate: 10, scale: 1.18 }}
-                                className="shrink-0"
-                              >
-                                <skill.icon className={`w-4 h-4 ${skillIconColors[skill.name] ?? "text-cyan-300"}`} />
-                              </motion.span>
-                              <span className="text-xs font-bold text-zinc-300 group-hover/item:text-cyan-200 transition-colors">
-                                {skill.name}
+                      {/* Node Children Skills */}
+                      <div className="space-y-0 flex-1">
+                        {category.skills.map((skill, sIdx) => (
+                          <motion.div
+                            key={sIdx}
+                            initial={{ opacity: 0, x: -12 }}
+                            whileInView={{ opacity: 1, x: 0 }}
+                            viewport={{ once: true, amount: 0.35 }}
+                            whileHover={{ x: 6 }}
+                            transition={{ duration: 0.35, delay: sIdx * 0.06 }}
+                            className="group/item py-3.5 border-b border-white/5 transition-colors hover:border-cyan-500/30"
+                          >
+                            <div className="flex items-center justify-between mb-1">
+                              <div className="flex items-center gap-2.5">
+                                <motion.span
+                                  whileHover={{ rotate: 10, scale: 1.18 }}
+                                  className="shrink-0"
+                                >
+                                  <skill.icon className={`w-4 h-4 ${skillIconColors[skill.name] ?? "text-cyan-300"}`} />
+                                </motion.span>
+                                <span className="text-xs font-bold text-zinc-300 group-hover/item:text-cyan-200 transition-colors">
+                                  {skill.name}
+                                </span>
+                              </div>
+                              <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400/80">
+                                {skill.level}
                               </span>
                             </div>
-                            <span className="text-[10px] font-mono uppercase tracking-wider text-cyan-400/80">
-                              {skill.level}
-                            </span>
-                          </div>
-                          <p className="text-[11px] text-zinc-500 leading-snug">
-                            {skill.desc}
-                          </p>
-                          <div className="mt-2 h-px w-full bg-white/5 overflow-hidden">
-                            <motion.div
-                              initial={{ width: 0 }}
-                              whileInView={{
-                                width:
-                                  skill.level === "Expert"
-                                    ? "92%"
-                                    : skill.level === "Advanced"
-                                      ? "78%"
-                                      : "62%",
-                              }}
-                              viewport={{ once: true, amount: 0.35 }}
-                              transition={{ duration: 0.8, delay: sIdx * 0.06 + 0.15, ease: "easeOut" }}
-                              className="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400"
-                            />
-                          </div>
-                        </motion.div>
-                      ))}
-                    </div>
-                  </motion.article>
-                ))}
-              </div>
-            </motion.div>
+                            <p className="text-[11px] text-zinc-500 leading-snug">
+                              {skill.desc}
+                            </p>
+                            <div className="mt-2 h-px w-full bg-white/5 overflow-hidden">
+                              <motion.div
+                                initial={{ width: 0 }}
+                                whileInView={{
+                                  width:
+                                    skill.level === "Expert"
+                                      ? "92%"
+                                      : skill.level === "Advanced"
+                                        ? "78%"
+                                        : "62%",
+                                }}
+                                viewport={{ once: true, amount: 0.35 }}
+                                transition={{ duration: 0.8, delay: sIdx * 0.06 + 0.15, ease: "easeOut" }}
+                                className="h-full bg-gradient-to-r from-cyan-400 via-sky-400 to-indigo-400"
+                              />
+                            </div>
+                          </motion.div>
+                        ))}
+                      </div>
+                    </motion.article>
+                  ))}
+                </div>
+              </motion.div>
             )}
 
-          {/* MODE 2: DUAL-DIRECTION CONTINUOUS ANIMATED MARQUEE SLIDER */}
-          {activeTab === "slider" && (
-            <motion.div
-              key="slider"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.35 }}
-              className="relative py-8 border-y border-white/10 overflow-hidden space-y-6"
-            >
-              <div className="flex items-center gap-3 px-1 mb-2">
-                <span className="h-px w-6 bg-cyan-400" />
-                <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-[0.16em]">
-                  Hover to pause and inspect
-                </span>
-              </div>
-
-              {/* Row 1: Left Moving Infinite Marquee */}
-              <div className="overflow-hidden w-full relative">
-                <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#050505] to-transparent z-10" />
-                <div className="animate-marquee gap-4">
-                  {[...marqueeItems, ...marqueeItems].map((item, idx) => (
-                    <motion.div
-                      key={idx}
-                      whileHover={{ y: -4, scale: 1.04 }}
-                      className="group flex items-center gap-3 px-4 py-3 border-l border-white/15 text-zinc-300 transition-colors hover:border-cyan-400 hover:text-zinc-100 shrink-0"
-                    >
-                      <motion.span
-                        whileHover={{ rotate: 12, scale: 1.15 }}
-                        className="shrink-0"
-                      >
-                        <item.icon className={`w-5 h-5 ${item.tone}`} />
-                      </motion.span>
-                      <div>
-                        <div className="text-sm font-bold tracking-tight">{item.name}</div>
-                        <div className="text-[10px] font-mono opacity-70 uppercase tracking-wider">
-                          {item.category}
-                        </div>
-                      </div>
-                    </motion.div>
-                  ))}
+            {/* MODE 2: DUAL-DIRECTION CONTINUOUS ANIMATED MARQUEE SLIDER */}
+            {activeTab === "slider" && (
+              <motion.div
+                key="slider"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.35 }}
+                className="relative py-8 border-y border-white/10 overflow-hidden space-y-6"
+              >
+                <div className="flex items-center gap-3 px-1 mb-2">
+                  <span className="h-px w-6 bg-cyan-400" />
+                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-[0.16em]">
+                    Hover to pause and inspect
+                  </span>
                 </div>
-                <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#050505] to-transparent z-10" />
-              </div>
 
-              {/* Row 2: Right Moving Infinite Marquee */}
-              <div className="overflow-hidden w-full relative">
-                <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#050505] to-transparent z-10" />
-                <div className="animate-marquee-reverse gap-4">
-                  {[...marqueeItems, ...marqueeItems].reverse().map((item, idx) => (
-                    <motion.div
-                      key={idx}
-                      whileHover={{ y: -4, scale: 1.04 }}
-                      className="group flex items-center gap-3 px-4 py-3 border-l border-white/15 text-zinc-300 transition-colors hover:border-cyan-400 hover:text-zinc-100 shrink-0"
-                    >
-                      <motion.span
-                        whileHover={{ rotate: -12, scale: 1.15 }}
-                        className="shrink-0"
+                {/* Row 1: Left Moving Infinite Marquee */}
+                <div className="overflow-hidden w-full relative">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#050505] to-transparent z-10" />
+                  <div className="animate-marquee gap-4">
+                    {[...marqueeItems, ...marqueeItems].map((item, idx) => (
+                      <motion.div
+                        key={idx}
+                        whileHover={{ y: -4, scale: 1.04 }}
+                        className="group flex items-center gap-3 px-4 py-3 border-l border-white/15 text-zinc-300 transition-colors hover:border-cyan-400 hover:text-zinc-100 shrink-0"
                       >
-                        <item.icon className={`w-5 h-5 ${item.tone}`} />
-                      </motion.span>
-                      <div>
-                        <div className="text-sm font-bold tracking-tight">{item.name}</div>
-                        <div className="text-[10px] font-mono opacity-70 uppercase tracking-wider">
-                          {item.category}
+                        <motion.span
+                          whileHover={{ rotate: 12, scale: 1.15 }}
+                          className="shrink-0"
+                        >
+                          <item.icon className={`w-5 h-5 ${item.tone}`} />
+                        </motion.span>
+                        <div>
+                          <div className="text-sm font-bold tracking-tight">{item.name}</div>
+                          <div className="text-[10px] font-mono opacity-70 uppercase tracking-wider">
+                            {item.category}
+                          </div>
                         </div>
-                      </div>
-                    </motion.div>
-                  ))}
+                      </motion.div>
+                    ))}
+                  </div>
+                  <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#050505] to-transparent z-10" />
                 </div>
-                <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#050505] to-transparent z-10" />
-              </div>
-            </motion.div>
-          )}
+
+                {/* Row 2: Right Moving Infinite Marquee */}
+                <div className="overflow-hidden w-full relative">
+                  <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-[#050505] to-transparent z-10" />
+                  <div className="animate-marquee-reverse gap-4">
+                    {[...marqueeItems, ...marqueeItems].reverse().map((item, idx) => (
+                      <motion.div
+                        key={idx}
+                        whileHover={{ y: -4, scale: 1.04 }}
+                        className="group flex items-center gap-3 px-4 py-3 border-l border-white/15 text-zinc-300 transition-colors hover:border-cyan-400 hover:text-zinc-100 shrink-0"
+                      >
+                        <motion.span
+                          whileHover={{ rotate: -12, scale: 1.15 }}
+                          className="shrink-0"
+                        >
+                          <item.icon className={`w-5 h-5 ${item.tone}`} />
+                        </motion.span>
+                        <div>
+                          <div className="text-sm font-bold tracking-tight">{item.name}</div>
+                          <div className="text-[10px] font-mono opacity-70 uppercase tracking-wider">
+                            {item.category}
+                          </div>
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
+                  <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-[#050505] to-transparent z-10" />
+                </div>
+              </motion.div>
+            )}
           </AnimatePresence>
         </div>
       </div>

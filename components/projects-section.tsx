@@ -1,13 +1,13 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Layers } from "lucide-react";
 import React, { useRef, useState, useEffect } from "react";
 
 const projects = [
   {
     id: 1,
-    type: "client",
+    type: "company",
     title: "First Choice Limo",
     description:
       "Experience luxury transportation services in Nassau, Bahamas. First Choice Limo offers professional chauffeurs, premium fleet, and exceptional service for all your travel needs.",
@@ -17,7 +17,7 @@ const projects = [
   },
   {
     id: 2,
-    type: "client",
+    type: "company",
     title: "Roadside Tire Rescue",
     description:
       "Fast & reliable 24/7 roadside tyre rescue in Bahamas. Get emergency tire repair, battery jumpstart, towing & lockout services anytime, anywhere.",
@@ -27,7 +27,7 @@ const projects = [
   },
   {
     id: 3,
-    type: "client",
+    type: "company",
     title: "Setlo",
     description:
       "India's circular debt settlement app. Track informal debts, detect debt loops, and close obligations without money transfer.",
@@ -37,7 +37,7 @@ const projects = [
   },
   {
     id: 4,
-    type: "client",
+    type: "personal",
     title: "EntryEdge",
     description:
       "Professional business consulting firm offering company registration, GST, accounting, taxation, and business growth solutions.",
@@ -47,7 +47,7 @@ const projects = [
   },
   {
     id: 5,
-    type: "client",
+    type: "personal",
     title: "3S Technoplast",
     description:
       "Trusted HDPE plastic packaging manufacturer in Changodar, Ahmedabad. Bottles, jars, jerry cans and tablet containers for pharma, cosmetics, food & chemicals.",
@@ -57,7 +57,7 @@ const projects = [
   },
   {
     id: 6,
-    type: "client",
+    type: "company",
     title: "NLF Flower & Cake",
     description:
       "Hand-tied bouquets, cakes, and thoughtful gifts delivered with care. Same-day delivery available across the city.",
@@ -67,7 +67,7 @@ const projects = [
   },
   {
     id: 7,
-    type: "client",
+    type: "personal",
     title: "GO Clinic",
     description:
       "Transform your clinic operations with GO Clinic - India's leading healthcare SaaS platform. WhatsApp appointments, AI-powered consultations, ABDM compliance, and smart billing.",
@@ -144,14 +144,14 @@ const TimelineProjectItem = ({
 
   return (
     <div
-      className="min-h-[90vh] flex flex-col justify-center py-12 lg:py-24 relative"
+      className="min-h-[90vh] flex flex-col justify-center py-6 lg:py-24 relative"
     >
       {/* Timeline Node */}
       <div className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center justify-center w-12 bg-[#050505] py-4 z-20">
         <div
           className={`font-mono transition-all duration-500 ${isActive
-              ? "text-emerald-400 text-2xl font-bold scale-110 drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]"
-              : "text-zinc-700 text-lg font-medium"
+            ? "text-emerald-400 text-2xl font-bold scale-110 drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]"
+            : "text-zinc-700 text-lg font-medium"
             }`}
         >
           {(index + 1).toString().padStart(2, "0")}
@@ -168,12 +168,12 @@ const TimelineProjectItem = ({
       >
         <div className="flex items-center gap-3 mb-4">
           <span
-            className={`px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md ${project.type === "client"
-                ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
-                : "bg-purple-500/10 text-purple-400 border border-purple-500/20"
+            className={`px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md ${project.type === "company"
+              ? "bg-blue-500/10 text-blue-400 border border-blue-500/20"
+              : "bg-purple-500/10 text-purple-400 border border-purple-500/20"
               }`}
           >
-            {project.type === "client" ? "Client Project" : "Personal Project"}
+            {project.type === "company" ? "Company Project" : "Personal / Freelance"}
           </span>
         </div>
         <h3 className={`text-4xl lg:text-5xl font-bold mb-6 transition-colors duration-500 ${isActive ? 'text-white' : 'text-zinc-400'}`}>
@@ -218,7 +218,7 @@ const TimelineProjectItem = ({
 };
 
 export default function ProjectsSection() {
-  const [filter, setFilter] = useState<"all" | "client" | "personal">("all");
+  const [filter, setFilter] = useState<"all" | "company" | "personal">("all");
   const [activeProjectIndex, setActiveProjectIndex] = useState(0);
 
   const filteredProjects = projects.filter(
@@ -230,7 +230,7 @@ export default function ProjectsSection() {
   }, [filter]);
 
   return (
-    <section className="relative py-24 sm:py-32 bg-[#050505]">
+    <section className="relative py-10 md:py-16 bg-[#050505]">
       {/* Background glow effects */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-1/4 left-0 w-[500px] h-[500px] bg-emerald-500/10 rounded-full blur-[128px] -translate-x-1/2" />
@@ -248,12 +248,13 @@ export default function ProjectsSection() {
             viewport={{ once: true }}
             className="max-w-2xl text-left"
           >
-            <h2 className="text-sm font-semibold tracking-wide text-emerald-400 uppercase mb-3">
-              Selected Works
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/30 backdrop-blur-md text-xs font-mono font-semibold text-cyan-300 mb-4 shadow-[0_0_15px_rgba(6,182,212,0.15)]">
+              <Layers className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Selected Works</span>
+            </div>
+            <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white mb-6">
+              Featured <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400 bg-clip-text text-transparent">Projects</span>
             </h2>
-            <p className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-6">
-              Featured Projects
-            </p>
             <p className="text-lg text-zinc-400">
               A collection of my recent work, highlighting my expertise in building
               scalable web applications and modern user interfaces.
@@ -265,27 +266,35 @@ export default function ProjectsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
             viewport={{ once: true }}
-            className="flex items-center gap-2 p-1.5 bg-zinc-900/80 backdrop-blur-md rounded-full border border-zinc-800/80 shadow-xl"
+            className="inline-flex items-center gap-1 p-1.5 bg-zinc-900/90 backdrop-blur-md rounded-xl border border-zinc-800 shadow-inner overflow-x-auto max-w-full"
           >
-            {(["all", "client", "personal"] as const).map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setFilter(tab)}
-                className={`relative px-5 sm:px-6 py-2.5 text-xs sm:text-sm font-semibold rounded-full transition-colors ${filter === tab
-                    ? "text-white"
-                    : "text-zinc-400 hover:text-zinc-200"
-                  }`}
-              >
-                {filter === tab && (
-                  <motion.div
-                    layoutId="activeTab"
-                    className="absolute inset-0 bg-zinc-800 rounded-full"
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                  />
-                )}
-                <span className="relative z-10 capitalize">{tab}</span>
-              </button>
-            ))}
+            {(["all", "company", "personal"] as const).map((tab) => {
+              const tabLabels = {
+                all: "All",
+                company: "Company Projects",
+                personal: "Personal / Freelance"
+              };
+              const isActive = filter === tab;
+              return (
+                <button
+                  key={tab}
+                  onClick={() => setFilter(tab)}
+                  className={`relative px-6 py-2.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors duration-300 whitespace-nowrap ${isActive
+                      ? "text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.4)]"
+                      : "text-zinc-400 hover:text-zinc-200"
+                    }`}
+                >
+                  {isActive && (
+                    <motion.div
+                      layoutId="tab-indicator"
+                      className="absolute inset-0 bg-zinc-800 border border-zinc-700/50 shadow-[0_2px_8px_rgba(0,0,0,0.2)] rounded-lg"
+                      transition={{ type: "spring", stiffness: 400, damping: 35 }}
+                    />
+                  )}
+                  <span className="relative z-10">{tabLabels[tab]}</span>
+                </button>
+              );
+            })}
           </motion.div>
         </div>
 

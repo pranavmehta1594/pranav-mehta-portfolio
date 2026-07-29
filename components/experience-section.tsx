@@ -1,12 +1,12 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { 
-  Briefcase, 
-  Code2, 
-  Laptop, 
-  Rocket, 
-  Target, 
+import {
+  Briefcase,
+  Code2,
+  Laptop,
+  Rocket,
+  Target,
   Code
 } from "lucide-react";
 
@@ -57,21 +57,21 @@ export default function ExperienceSection() {
   ];
 
   return (
-    <section id="experience" className="relative py-24 bg-[#050505] border-t border-white/10 text-white overflow-hidden font-sans">
-      
+    <section id="experience" className="relative py-10 md:py-16 bg-[#050505] border-t border-white/10 text-white overflow-hidden font-sans">
+
       {/* Background Glow Accents */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-cyan-900/10 blur-[120px] pointer-events-none rounded-full" />
       <div className="absolute bottom-1/4 right-1/4 w-[500px] h-[500px] bg-fuchsia-900/10 blur-[120px] pointer-events-none rounded-full" />
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
-        
+
         {/* Header matching existing theme */}
         <div className="flex flex-col items-center text-center mb-20">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/30 backdrop-blur-md text-xs font-mono font-semibold text-cyan-300 mb-6 shadow-[0_0_15px_rgba(6,182,212,0.15)]">
             <Briefcase className="w-3.5 h-3.5 text-cyan-400" />
             <span>Professional Journey</span>
           </div>
-          
+
           <h2 className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white mb-6">
             Experience That <span className="bg-gradient-to-r from-cyan-400 via-sky-300 to-blue-400 bg-clip-text text-transparent">Drives Results</span>
           </h2>
@@ -82,7 +82,7 @@ export default function ExperienceSection() {
 
         {/* Timeline Container */}
         <div className="relative max-w-5xl mx-auto">
-          
+
           {/* Central Vertical Line (hidden on small screens) */}
           <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-white/10 to-transparent -translate-x-1/2 z-0" />
 
@@ -92,7 +92,7 @@ export default function ExperienceSection() {
 
               return (
                 <div key={exp.id} className="relative flex flex-col md:flex-row items-center justify-between w-full md:min-h-[220px]">
-                  
+
                   {/* Left Spacer / Card (Desktop) */}
                   <div className={`w-full md:w-[45%] flex ${isEven ? 'md:justify-end' : 'md:justify-start order-1 md:order-none'}`}>
                     {isEven && (
@@ -103,7 +103,7 @@ export default function ExperienceSection() {
                   {/* Central Node & Connecting Lines (Desktop) */}
                   <div className="hidden md:flex absolute left-1/2 -translate-x-1/2 flex-col items-center justify-center w-[10%]">
                     {/* Node */}
-                    <motion.div 
+                    <motion.div
                       initial={{ scale: 0, opacity: 0 }}
                       whileInView={{ scale: 1, opacity: 1 }}
                       viewport={{ once: true }}
@@ -111,7 +111,7 @@ export default function ExperienceSection() {
                     >
                       <div className={`absolute inset-0 rounded-full ${exp.bgColor} blur-sm`} />
                       <exp.nodeIcon className={`w-5 h-5 ${exp.color} relative z-10`} />
-                      
+
                       {/* Connecting Line to Card */}
                       <div className={`absolute top-1/2 -translate-y-1/2 h-px w-8 lg:w-16 ${exp.lineColor} z-10 ${isEven ? 'right-full' : 'left-full'}`}>
                         {/* Dot on the card side */}
@@ -153,7 +153,7 @@ function TimelineCard({ exp, isEven }: { exp: any, isEven: boolean }) {
         <div className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-xl bg-white/5 border border-white/10 shrink-0 group-hover:scale-110 transition-transform duration-500">
           <exp.icon className={`w-6 h-6 sm:w-7 sm:h-7 ${exp.color}`} />
         </div>
-        
+
         {/* Title & Meta */}
         <div className="flex flex-col">
           <span className={`font-mono text-[10px] sm:text-xs font-medium uppercase tracking-wider ${exp.color} mb-1 opacity-90`}>

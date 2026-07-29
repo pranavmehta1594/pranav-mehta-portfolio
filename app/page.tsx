@@ -23,9 +23,9 @@ export default function Home() {
     const handleScroll = () => {
       const sectionRefs = [
         { id: "hero", ref: heroRef },
-        { id: "about", ref: aboutRef },
         { id: "experience", ref: experienceRef },
         { id: "projects", ref: projectsRef },
+        { id: "about", ref: aboutRef },
         { id: "contact", ref: contactRef },
       ];
 
@@ -78,14 +78,14 @@ export default function Home() {
       <div id="hero" ref={heroRef}>
         <HeroSection />
       </div>
-      <div id="about" ref={aboutRef}>
-        <AboutSection />
-      </div>
       <div id="experience" ref={experienceRef}>
         <ExperienceSection />
       </div>
       <div id="projects" ref={projectsRef}>
         <ProjectsSection />
+      </div>
+      <div id="about" ref={aboutRef}>
+        <AboutSection />
       </div>
       <div id="contact" ref={contactRef}>
         <ContactSection />

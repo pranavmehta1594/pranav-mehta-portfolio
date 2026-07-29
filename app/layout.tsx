@@ -21,9 +21,46 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Pranav Mehta — Frontend & React.js Developer Portfolio",
+  title: "Pranav Mehta — Full Stack & MERN Developer",
   description:
-    "Personal portfolio of Pranav Mehta, Frontend Developer and React.js Specialist building responsive, modern web applications.",
+    "Personal portfolio of Pranav Mehta, a Full Stack Developer and MERN Stack Specialist building responsive, modern, and engaging web experiences.",
+  keywords: [
+    "Pranav Mehta",
+    "Full Stack Developer",
+    "MERN Stack Developer",
+    "Frontend Developer",
+    "React Developer",
+    "Next.js",
+    "Web Developer",
+    "Portfolio",
+    "Ahmedabad",
+  ],
+  authors: [{ name: "Pranav Mehta" }],
+  creator: "Pranav Mehta",
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    url: "https://pranav-mehta-portfolio.vercel.app/", // TODO: Update with your actual live domain once deployed
+    title: "Pranav Mehta — Full Stack & MERN Developer",
+    description: "Crafting modern, responsive, and beautifully designed digital experiences.",
+    siteName: "Pranav Mehta Portfolio",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pranav Mehta — Full Stack Developer",
+    description: "Crafting modern, responsive, and beautifully designed digital experiences.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
 };
 
 export default function RootLayout({

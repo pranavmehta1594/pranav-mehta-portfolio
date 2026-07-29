@@ -142,31 +142,32 @@ export default function HeroSection() {
             </div>
 
             {/* Tech Stack Pills */}
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-2 w-full sm:w-auto">
               {[
                 { icon: Code2, label: "React 19" },
                 { icon: Layers, label: "Next.js 16" },
                 { icon: Cpu, label: "TypeScript" },
                 { icon: Globe, label: "Tailwind CSS" },
-                // { icon: CheckCircle2, label: "Spline 3D" },
               ].map((item, idx) => (
                 <div
                   key={idx}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/[0.03] border border-white/10 backdrop-blur-md text-xs font-mono font-medium text-zinc-400 hover:border-cyan-500/40 hover:text-zinc-200 transition-all"
+                  className="flex items-center justify-center sm:justify-start gap-2 px-3 py-2.5 sm:py-1.5 rounded-lg bg-white/[0.03] border border-white/10 backdrop-blur-md text-[13px] sm:text-xs font-mono font-medium text-zinc-400 hover:border-cyan-500/40 hover:text-zinc-200 transition-all shadow-sm"
                 >
-                  <item.icon className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>{item.label}</span>
+                  <item.icon className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-cyan-400 shrink-0" />
+                  <span className="truncate">{item.label}</span>
                 </div>
               ))}
             </div>
           </div>
 
           {/* Right Column: Interactive Spline 3D Scene */}
-          <div className="lg:col-span-5 relative min-h-[280px] sm:min-h-[360px] lg:min-h-full w-full flex items-center justify-center overflow-hidden">
-            <SplineScene
-              scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
-              className="w-full h-full min-h-[280px] sm:min-h-[360px] lg:min-h-full"
-            />
+          <div className="hidden lg:flex lg:col-span-5 relative w-full flex-col items-center justify-center overflow-visible lg:min-h-full mt-12 lg:mt-0">
+            <div className="w-full h-full min-h-[400px]">
+              <SplineScene
+                scene="https://prod.spline.design/kZDDjO5HuC9GJUM2/scene.splinecode"
+                className="w-full h-full"
+              />
+            </div>
           </div>
         </div>
       </section>
