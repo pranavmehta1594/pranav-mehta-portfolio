@@ -11,7 +11,7 @@ const projects = [
     title: "First Choice Limo",
     description:
       "Experience luxury transportation services in Nassau, Bahamas. First Choice Limo offers professional chauffeurs, premium fleet, and exceptional service for all your travel needs.",
-    techStack: ["Next.js", "Tailwind CSS", "React"],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     videoUrl: "/videos/fcl-video.mp4",
     liveUrl: "https://www.fchoicelimo.com/",
   },
@@ -21,7 +21,7 @@ const projects = [
     title: "Roadside Tire Rescue",
     description:
       "Fast & reliable 24/7 roadside tyre rescue in Bahamas. Get emergency tire repair, battery jumpstart, towing & lockout services anytime, anywhere.",
-    techStack: ["React", "Node.js", "Express"],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     videoUrl: "/videos/rtr-video.mp4",
     liveUrl: "https://roadsidetirerescue.com/",
   },
@@ -31,7 +31,7 @@ const projects = [
     title: "Setlo",
     description:
       "India's circular debt settlement app. Track informal debts, detect debt loops, and close obligations without money transfer.",
-    techStack: ["React Native", "Firebase", "Redux"],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     videoUrl: "/videos/setlo-video.mp4",
     liveUrl: "https://www.setlo.in/",
   },
@@ -41,7 +41,7 @@ const projects = [
     title: "EntryEdge",
     description:
       "Professional business consulting firm offering company registration, GST, accounting, taxation, and business growth solutions.",
-    techStack: ["Next.js", "Framer Motion", "Tailwind CSS"],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     videoUrl: "/videos/entry-edge-video.mp4",
     liveUrl: "https://www.entryedge.in/",
   },
@@ -51,7 +51,7 @@ const projects = [
     title: "3S Technoplast",
     description:
       "Trusted HDPE plastic packaging manufacturer in Changodar, Ahmedabad. Bottles, jars, jerry cans and tablet containers for pharma, cosmetics, food & chemicals.",
-    techStack: ["React", "Tailwind CSS"],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     videoUrl: "/videos/3s-technoplast.mp4",
     liveUrl: "https://teal-weave-solutions.vercel.app/",
   },
@@ -61,7 +61,7 @@ const projects = [
     title: "NLF Flower & Cake",
     description:
       "Hand-tied bouquets, cakes, and thoughtful gifts delivered with care. Same-day delivery available across the city.",
-    techStack: ["Next.js", "E-commerce", "Stripe"],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     videoUrl: "/videos/flowerstore-video.mp4",
     liveUrl: "https://flowersstoreonline.in/",
   },
@@ -71,7 +71,7 @@ const projects = [
     title: "GO Clinic",
     description:
       "Transform your clinic operations with GO Clinic - India's leading healthcare SaaS platform. WhatsApp appointments, AI-powered consultations, ABDM compliance, and smart billing.",
-    techStack: ["React", "Node.js", "MongoDB", "Socket.io"],
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS"],
     videoUrl: "/videos/goclinic-video.mp4",
     liveUrl: "https://www.goclinic.online/",
   }
