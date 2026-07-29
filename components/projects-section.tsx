@@ -144,10 +144,10 @@ const TimelineProjectItem = ({
 
   return (
     <div
-      className="min-h-[90vh] flex flex-col justify-center py-6 lg:py-24 relative"
+      className="min-h-0 lg:min-h-[90vh] flex flex-col justify-center py-12 lg:py-24 relative"
     >
       {/* Timeline Node */}
-      <div className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center justify-center w-12 bg-[#050505] py-4 z-20">
+      <div className="absolute left-0 top-20 lg:top-1/2 -translate-y-1/2 flex items-center justify-center w-12 bg-[#050505] py-4 z-20">
         <div
           className={`font-mono transition-all duration-500 ${isActive
             ? "text-emerald-400 text-2xl font-bold scale-110 drop-shadow-[0_0_8px_rgba(52,211,153,0.8)]"
@@ -166,6 +166,11 @@ const TimelineProjectItem = ({
         viewport={{ once: true, margin: "-100px" }}
         className="w-full pl-16 sm:pl-20 lg:pr-12"
       >
+        {/* Mobile Laptop Visual - only visible on small screens */}
+        <div className="block lg:hidden w-full mb-8 pointer-events-none">
+          <LaptopMockup videoUrl={project.videoUrl} />
+        </div>
+
         <div className="flex items-center gap-3 mb-4">
           <span
             className={`px-2.5 py-1 text-xs font-bold uppercase tracking-wider rounded-md ${project.type === "company"
@@ -179,18 +184,24 @@ const TimelineProjectItem = ({
         <h3 className={`text-4xl lg:text-5xl font-bold mb-6 transition-colors duration-500 ${isActive ? 'text-white' : 'text-zinc-400'}`}>
           {project.title}
         </h3>
+        
         <div className="bg-zinc-900/40 border border-zinc-800/50 backdrop-blur-sm p-6 lg:p-8 rounded-2xl mb-8 shadow-xl relative overflow-hidden">
           <div className="absolute top-0 left-0 w-1/2 h-px bg-gradient-to-r from-transparent via-emerald-500/50 to-transparent" />
-          <p className="text-zinc-300 leading-relaxed text-lg">
-            {project.description}
-          </p>
+          <ul className="list-disc pl-5 space-y-3 text-zinc-300 leading-relaxed text-base lg:text-lg marker:text-emerald-500/70">
+            {project.description.split('.').map((point, i) => {
+              const trimmed = point.trim();
+              return trimmed ? (
+                <li key={i}>{trimmed}.</li>
+              ) : null;
+            })}
+          </ul>
         </div>
 
-        <div className="flex flex-wrap gap-2 mb-10">
+        <div className="flex flex-wrap gap-2 mb-6 sm:mb-10">
           {project.techStack.map((tech) => (
             <span
               key={tech}
-              className="px-4 py-1.5 text-sm font-medium text-emerald-300/80 bg-emerald-500/10 border border-emerald-500/20 rounded-full"
+              className="px-3 py-1 sm:px-4 sm:py-1.5 text-xs sm:text-sm font-medium text-emerald-300/80 bg-emerald-500/10 border border-emerald-500/20 rounded-full"
             >
               {tech}
             </span>
@@ -202,17 +213,12 @@ const TimelineProjectItem = ({
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-6 py-3.5 bg-white text-black font-bold rounded-full hover:bg-zinc-200 transition-colors shadow-lg shadow-white/10"
+            className="flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3.5 bg-white text-black font-bold rounded-full hover:bg-zinc-200 transition-colors shadow-lg shadow-white/10 w-full sm:w-auto text-sm sm:text-base"
           >
-            View Project <ExternalLink className="w-4 h-4" />
+            View Project <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5" />
           </a>
         </div>
       </motion.div>
-
-      {/* Mobile Laptop Visual - only visible on small screens */}
-      <div className="block lg:hidden w-full pl-16 sm:pl-20 mt-12 pointer-events-none">
-        <LaptopMockup videoUrl={project.videoUrl} />
-      </div>
     </div>
   );
 };
@@ -266,28 +272,38 @@ export default function ProjectsSection() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
             viewport={{ once: true }}
-            className="inline-flex items-center gap-1 p-1.5 bg-zinc-900/90 backdrop-blur-md rounded-xl border border-zinc-800 shadow-inner overflow-x-auto max-w-full"
+            className="grid grid-cols-3 w-full sm:w-auto sm:flex sm:inline-flex items-center max-w-full"
           >
             {(["all", "company", "personal"] as const).map((tab) => {
-              const tabLabels = {
+              const tabLabels: Record<string, React.ReactNode> = {
                 all: "All",
-                company: "Company Projects",
-                personal: "Personal / Freelance"
+                company: (
+                  <>
+                    <span className="sm:hidden">Company</span>
+                    <span className="hidden sm:inline">Company Projects</span>
+                  </>
+                ),
+                personal: (
+                  <>
+                    <span className="sm:hidden">Personal</span>
+                    <span className="hidden sm:inline">Personal / Freelance</span>
+                  </>
+                )
               };
               const isActive = filter === tab;
               return (
                 <button
                   key={tab}
                   onClick={() => setFilter(tab)}
-                  className={`relative px-6 py-2.5 text-xs sm:text-sm font-semibold rounded-lg transition-colors duration-300 whitespace-nowrap ${isActive
+                  className={`relative flex items-center justify-center w-full sm:w-auto px-2 py-3 sm:px-6 sm:py-3 text-[11px] sm:text-sm font-semibold transition-colors duration-300 whitespace-nowrap overflow-hidden border-r border-zinc-800/50 last:border-r-0 ${isActive
                       ? "text-cyan-300 drop-shadow-[0_0_8px_rgba(34,211,238,0.4)]"
-                      : "text-zinc-400 hover:text-zinc-200"
+                      : "text-zinc-500 hover:text-zinc-300"
                     }`}
                 >
                   {isActive && (
                     <motion.div
                       layoutId="tab-indicator"
-                      className="absolute inset-0 bg-zinc-800 border border-zinc-700/50 shadow-[0_2px_8px_rgba(0,0,0,0.2)] rounded-lg"
+                      className="absolute inset-0 border-b-2 border-cyan-400"
                       transition={{ type: "spring", stiffness: 400, damping: 35 }}
                     />
                   )}

@@ -16,18 +16,18 @@ export default function FloatingSocials() {
         target="_blank"
         rel="noreferrer"
         aria-label="GitHub Profile"
-        className="group flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black/50 border border-white/10 text-zinc-400 hover:text-white hover:border-cyan-500/50 hover:bg-cyan-500/10 transition-all duration-300 shadow-xl backdrop-blur-md"
+        className="group flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-cyan-500/10 sm:bg-black/50 border border-cyan-500/50 sm:border-white/10 text-white sm:text-zinc-400 hover:text-white hover:border-cyan-500/50 hover:bg-cyan-500/10 transition-all duration-300 shadow-xl backdrop-blur-md"
       >
-        <Github className="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform duration-300" />
+        <Github className="w-5 h-5 sm:w-6 sm:h-6 scale-110 sm:scale-100 group-hover:scale-110 transition-transform duration-300" />
       </a>
       <a
         href="https://www.linkedin.com/in/pranav-mehta-736a4232b?utm_source=share_via&utm_content=profile&utm_medium=member_android"
         target="_blank"
         rel="noreferrer"
         aria-label="LinkedIn Profile"
-        className="group flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-black/50 border border-white/10 text-zinc-400 hover:text-white hover:border-blue-500/50 hover:bg-blue-500/10 transition-all duration-300 shadow-xl backdrop-blur-md"
+        className="group flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-blue-500/10 sm:bg-black/50 border border-blue-500/50 sm:border-white/10 text-white sm:text-zinc-400 hover:text-white hover:border-blue-500/50 hover:bg-blue-500/10 transition-all duration-300 shadow-xl backdrop-blur-md"
       >
-        <Linkedin className="w-5 h-5 sm:w-6 sm:h-6 group-hover:scale-110 transition-transform duration-300" />
+        <Linkedin className="w-5 h-5 sm:w-6 sm:h-6 scale-110 sm:scale-100 group-hover:scale-110 transition-transform duration-300" />
       </a>
     </motion.div>
   );
