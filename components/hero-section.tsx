@@ -82,19 +82,19 @@ function TypewriterText() {
 
 export default function HeroSection() {
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#050505] text-zinc-100">
+    <div className="min-h-0 lg:min-h-screen flex flex-col justify-between bg-[#050505] text-zinc-100 pb-4 md:py-0">
 
 
       {/* Full Hero Presentation with Spotlight and Interactive Spline Scene */}
-      <section className="relative flex-1 flex items-center w-full min-h-[calc(100svh-4rem)] overflow-hidden">
+      <section className="relative flex-1 flex items-start lg:items-center w-full min-h-0 lg:min-h-[calc(100svh-4rem)] overflow-hidden pt-16 md:pt-0">
         <Spotlight
           className="-top-40 left-0 md:left-60 md:-top-20"
           size={350}
         />
 
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch w-full max-w-7xl min-h-[calc(100svh-4rem)] mx-auto px-4 sm:px-6 pt-2 pb-8 sm:pt-4 sm:pb-12 lg:pt-8 lg:pb-16">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 items-stretch w-full max-w-7xl min-h-0 lg:min-h-[calc(100svh-4rem)] mx-auto px-4 sm:px-6 pb-8 sm:pb-12 lg:pt-8 lg:pb-16">
           {/* Left Content Column */}
-          <div className="lg:col-span-7 py-4 sm:py-6 lg:py-0 lg:pr-12 relative z-10 flex flex-col justify-center items-start">
+          <div className="lg:col-span-7 relative z-10 flex flex-col justify-start lg:justify-center items-start lg:pr-12">
             {/* Availability Status Badge */}
             <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-950/40 backdrop-blur-md text-xs font-semibold text-cyan-300 mb-4 shadow-[0_0_20px_rgba(6,182,212,0.15)]">
               <span className="relative flex h-2 w-2">
