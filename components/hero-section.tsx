@@ -132,7 +132,7 @@ export default function HeroSection() {
               </a>
 
               <a
-                href="/resume/pranav-mehta-resume.pdf"
+                href="/resume/pranav-mehta-resume-1.pdf"
                 download="Pranav_Mehta_Resume.pdf"
                 className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-sm text-zinc-300 bg-white/[0.04] hover:bg-white/[0.08] backdrop-blur-md border border-white/15 hover:border-white/30 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-lg"
               >
